@@ -10,7 +10,7 @@ class Bill extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'student_id',
+        'user_id',
         'bill_group_id',
         'total_amount',
         'status',
@@ -27,7 +27,7 @@ class Bill extends Model
 
     public function student()
     {
-        return $this->belongsTo(Student::class);
+        return $this->belongsTo(User::class);
     }
 
     public function billGroup()

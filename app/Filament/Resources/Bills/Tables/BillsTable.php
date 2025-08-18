@@ -18,7 +18,7 @@ class BillsTable
     {
         return $table
             ->columns([
-                TextColumn::make('student_id')
+                TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('bill_group_id')

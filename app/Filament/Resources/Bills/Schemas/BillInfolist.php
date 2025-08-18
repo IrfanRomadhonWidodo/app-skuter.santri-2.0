@@ -11,7 +11,7 @@ class BillInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('student_id')
+                TextEntry::make('user_id')
                     ->numeric(),
                 TextEntry::make('bill_group_id')
                     ->numeric(),

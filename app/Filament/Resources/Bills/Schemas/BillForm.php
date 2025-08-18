@@ -13,7 +13,7 @@ class BillForm
     {
         return $schema
             ->components([
-                TextInput::make('student_id')
+                TextInput::make('user_id')
                     ->required()
                     ->numeric(),
                 TextInput::make('bill_group_id')

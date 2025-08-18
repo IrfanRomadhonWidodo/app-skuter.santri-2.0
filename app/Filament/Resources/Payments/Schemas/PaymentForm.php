@@ -16,7 +16,7 @@ class PaymentForm
                 TextInput::make('installment_id')
                     ->required()
                     ->numeric(),
-                TextInput::make('student_id')
+                TextInput::make('user_id')
                     ->required()
                     ->numeric(),
                 DatePicker::make('payment_date')

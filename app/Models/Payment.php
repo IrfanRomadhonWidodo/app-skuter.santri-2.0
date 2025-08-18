@@ -11,7 +11,7 @@ class Payment extends Model
     
     protected $fillable = [
         'installment_id',
-        'student_id',
+        'user_id',
         'payment_date',
         'amount_paid',
         'proof_file_url',
@@ -36,7 +36,7 @@ class Payment extends Model
 
     public function student()
     {
-        return $this->belongsTo(Student::class);
+        return $this->belongsTo(User::class);
     }
 
     public function receipt()

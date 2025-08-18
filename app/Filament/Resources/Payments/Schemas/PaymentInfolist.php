@@ -13,7 +13,7 @@ class PaymentInfolist
             ->components([
                 TextEntry::make('installment_id')
                     ->numeric(),
-                TextEntry::make('student_id')
+                TextEntry::make('user_id')
                     ->numeric(),
                 TextEntry::make('payment_date')
                     ->date(),

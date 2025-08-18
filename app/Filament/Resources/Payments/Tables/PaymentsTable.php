@@ -21,7 +21,7 @@ class PaymentsTable
                 TextColumn::make('installment_id')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('student_id')
+                TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('payment_date')

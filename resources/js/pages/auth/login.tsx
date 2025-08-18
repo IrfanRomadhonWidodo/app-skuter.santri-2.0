@@ -70,9 +70,9 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         </div>
 
                         <div className="text-center text-sm text-muted-foreground">
-                            Don't have an account?{' '}
-                            <TextLink href={route('register')} tabIndex={5}>
-                                Sign up
+                            Don't have an account?{' '} Or have trouble logging in?
+                            <TextLink href={route('home')} tabIndex={5}>
+                                Call Admin
                             </TextLink>
                         </div>
                     </>

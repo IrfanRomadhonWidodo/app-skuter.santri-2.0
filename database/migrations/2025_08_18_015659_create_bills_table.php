@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('bills', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('student_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('bill_group_id')->constrained()->onDelete('cascade');
             $table->decimal('total_amount', 10, 2);
             $table->enum('status', ['paid', 'unpaid', 'partial', 'overdue']);
