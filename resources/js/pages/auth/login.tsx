@@ -5,7 +5,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Form, Head } from '@inertiajs/react';
-import { LoaderCircle, Shield, Zap, Users } from 'lucide-react';
+import { LoaderCircle } from 'lucide-react';
 
 interface LoginProps {
     status?: string;
@@ -16,39 +16,30 @@ export default function Login({ status, canResetPassword }: LoginProps) {
     return (
         <>
             <Head title="Log in" />
-            
-            <div className="min-h-screen flex">
+
+            <div className="flex min-h-screen">
                 {/* Left Side - Green Gradient */}
-            <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-                {/* Background Image */}
-                <img 
-                    src="/image/login_template.png" 
-                    alt="Login Background" 
-                    className="absolute inset-0 w-full h-full object-cover"
-                />
+                <div className="relative hidden overflow-hidden lg:flex lg:w-1/2">
+                    {/* Background Image */}
+                    <img src="/image/login_template.png" alt="Login Background" className="absolute inset-0 h-full w-full object-cover" />
 
-                {/* Green Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-green-700/90 via-green-800/90 to-green-900/90" />
-            </div>
-
+                    {/* Green Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-green-700/90 via-green-800/90 to-green-900/90" />
+                </div>
 
                 {/* Right Side - Login Form */}
-                <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-background">
+                <div className="flex w-full items-center justify-center bg-background p-8 lg:w-1/2">
                     <div className="w-full max-w-md space-y-8">
                         {/* Header */}
-                        <div className="text-center space-y-6 mb-8">
+                        <div className="mb-8 space-y-6 text-center">
                             <div className="flex justify-center">
-                                <img 
-                                    src="/image/logo-santri-unu-purwokerto.png" 
-                                    alt="SANTRI UNU Purwokerto" 
-                                    className="h-16 w-auto"
-                                />
+                                <img src="/image/logo-santri-unu-purwokerto.png" alt="SANTRI UNU Purwokerto" className="h-16 w-auto" />
                             </div>
                         </div>
 
                         {/* Status message */}
                         {status && (
-                            <div className="p-4 text-center text-sm font-medium text-green-800 dark:text-green-400 bg-green-50 dark:bg-green-950/50 border border-green-200 dark:border-green-800 rounded-lg">
+                            <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-center text-sm font-medium text-green-800 dark:border-green-800 dark:bg-green-950/50 dark:text-green-400">
                                 {status}
                             </div>
                         )}
@@ -82,9 +73,9 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                                                     Password
                                                 </Label>
                                                 {canResetPassword && (
-                                                    <TextLink 
-                                                        href={route('password.request')} 
-                                                        className="text-sm text-green-800 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300" 
+                                                    <TextLink
+                                                        href={route('password.request')}
+                                                        className="text-sm text-green-800 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300"
                                                         tabIndex={5}
                                                     >
                                                         Forgot password?
@@ -106,33 +97,27 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 
                                         <div className="flex items-center space-x-3">
                                             <Checkbox id="remember" name="remember" tabIndex={3} />
-                                            <Label htmlFor="remember" className="text-sm text-muted-foreground cursor-pointer">
+                                            <Label htmlFor="remember" className="cursor-pointer text-sm text-muted-foreground">
                                                 Remember me
                                             </Label>
                                         </div>
                                     </div>
 
-                                    <Button 
-                                        type="submit" 
-                                        className="w-full h-11 bg-gradient-to-r from-green-700 to-green-800 hover:from-green-600 hover:to-green-700 dark:from-green-700 dark:to-green-800 dark:hover:from-green-600 dark:hover:to-green-700 text-white font-medium shadow-lg transition-all duration-200" 
-                                        tabIndex={4} 
+                                    <Button
+                                        type="submit"
+                                        className="h-11 w-full bg-gradient-to-r from-green-700 to-green-800 font-medium text-white shadow-lg transition-all duration-200 hover:from-green-600 hover:to-green-700 dark:from-green-700 dark:to-green-800 dark:hover:from-green-600 dark:hover:to-green-700"
+                                        tabIndex={4}
                                         disabled={processing}
                                     >
                                         {processing && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
                                         Log in
                                     </Button>
-
-                        <div className="text-center text-sm text-muted-foreground">
-                            Don't have an account?{' '} Or have trouble logging in?
-                            <TextLink href={route('home')} tabIndex={5}>
-                                Call Admin
-                            </TextLink>
-                        </div>
-                    </>
-                )}
-            </Form>
-
-            {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}
-        </AuthLayout>
+                                </>
+                            )}
+                        </Form>
+                    </div>
+                </div>
+            </div>
+        </>
     );
 }
