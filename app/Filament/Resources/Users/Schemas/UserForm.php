@@ -1,31 +1,31 @@
 <?php
 
-namespace App\Filament\Resources\Students\Schemas;
+namespace App\Filament\Resources\Users\Schemas;
 
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
-class StudentForm
+class UserForm
 {
     public static function configure(Schema $schema): Schema
     {
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->label('Nama Mahasiswa')
                     ->required(),
-                TextInput::make('nim')
-                    ->label('NIM')
-                    ->required(),
+                TextInput::make('nim'),
                 TextInput::make('email')
-                    ->label('Alamat Email')
+                    ->label('Email address')
                     ->email()
                     ->required(),
-                TextInput::make('program')
-                    ->label('Program Studi')
+                TextInput::make('program'),
+                Select::make('role')
+                    ->options(['student' => 'Student', 'admin' => 'Admin'])
                     ->required(),
+                DateTimePicker::make('email_verified_at'),
                 TextInput::make('password')
-                    ->label('Kata Sandi')
                     ->password()
                     ->required(),
             ]);

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Filament\Resources\Students\Schemas;
+namespace App\Filament\Resources\Users\Schemas;
 
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 
-class StudentInfolist
+class UserInfolist
 {
     public static function configure(Schema $schema): Schema
     {
@@ -16,11 +16,12 @@ class StudentInfolist
                 TextEntry::make('email')
                     ->label('Email address'),
                 TextEntry::make('program'),
+                TextEntry::make('role'),
+                TextEntry::make('email_verified_at')
+                    ->dateTime(),
                 TextEntry::make('created_at')
                     ->dateTime(),
                 TextEntry::make('updated_at')
-                    ->dateTime(),
-                TextEntry::make('deleted_at')
                     ->dateTime(),
             ]);
     }
